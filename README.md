@@ -1,117 +1,123 @@
-# 🚗 Car Price Predictor Using Linear Regression & Random Forest
+# Car Price Predictor Using Linear Regression and Random Forest
 
-A sleek, interactive **machine learning web app** that estimates used car prices based on details like year, mileage, brand, and condition — all in real time 🧠💸
+This project explores how different vehicle features, such as year, mileage, manufacturer and condition, influence used car prices.
 
-Built with:
+I developed a machine learning model to predict car prices and integrated it into a Streamlit web application, where users can enter vehicle details and receive an estimated price.
 
-- 🧪 **Scikit-learn** for model building
-- 🌲 **Random Forest** for improved predictions
-- 🎨 **Streamlit** for a user-friendly interface
-- 🚀 **Hugging Face Spaces** for public deployment
+The application is publicly available on Hugging Face Spaces.
 
----
+[View Live Application](https://huggingface.co/spaces/Sidrajamshaid/car-price-predictor)
 
-## 💡 How the Model Was Built (AI Work)
+## Project Development
 
-Here’s a breakdown of what I did in the project 👇
+### 1. Data Preparation
 
-### 📦 1. Data Preparation
+- Cleaned and filtered the Craigslist car dataset.
+- Removed noisy data and handled missing values.
+- Selected relevant features, including `year`, `odometer`, `manufacturer`, `fuel`, `transmission`, `condition` and `cylinders`.
 
-- Cleaned and filtered the **Craigslist car dataset**
-- Removed noisy data and handled null/missing values
-- Selected meaningful features:
-  - `year`, `odometer`, `manufacturer`, `fuel`, `transmission`, `condition`, `cylinders`, etc.
+### 2. Model Pipeline
 
-### 🧠 2. Model Pipeline
+- Encoded categorical variables using `OneHotEncoder`.
+- Scaled numerical features using `StandardScaler`.
+- Combined preprocessing and Linear Regression into a single pipeline using `Pipeline`.
 
-- Encoded categorical variables using `OneHotEncoder`
-- Scaled numerical features using `StandardScaler`
-- Combined preprocessing and **Linear Regression** into a single pipeline using `Pipeline`
+### 3. Training and Evaluation
 
-### 📈 3. Training & Evaluation
+The model was trained using real-world used car data.
 
-- Trained on real-world used car data
-- Model Performance (Linear Regression):
-  - 📊 **R² Score** ≈ 0.73
-  - 📉 **RMSE** ≈ 6130
-- Exported trained pipeline as `car_price_model.pkl` using `joblib`
+Linear Regression performance:
 
-### 🖥️ 4. App Integration & Deployment
+- R² Score: approximately 0.73
+- RMSE: approximately 6130
 
-- Developed a fully functional Streamlit app for live predictions
-- Styled the UI with custom CSS
-- Connected the model to Hugging Face Spaces for easy access
-  👉 [🚀 Live App](https://huggingface.co/spaces/Sidrajamshaid/car-price-predictor)
+The trained pipeline was saved as `car_price_model.pkl` using Joblib.
 
----
+### 4. Application Development and Deployment
 
-## 🧰 Technologies Used
+- Developed a Streamlit application for interactive price predictions.
+- Used custom CSS to style the user interface.
+- Integrated the trained model into the application.
+- Deployed the application on Hugging Face Spaces.
 
-| Tool            | Purpose                        |
-| --------------- | ------------------------------ |
-| 🐍 Python       | Core programming language      |
-| 📊 Pandas       | Data cleaning & manipulation   |
-| 🧪 Scikit-learn | Preprocessing + model pipeline |
-| 🌲 RandomForest | Alternative ML model           |
-| 📦 Joblib       | Saving/loading trained model   |
-| 🎨 Streamlit    | Web app interface              |
-| 🚀 Hugging Face | Public deployment (Spaces)     |
+## Technologies Used
 
----
+| Technology | Purpose |
+| --- | --- |
+| Python | Programming language |
+| Pandas | Data cleaning and manipulation |
+| Scikit-learn | Data preprocessing and model development |
+| Random Forest | Alternative regression model |
+| Joblib | Saving and loading the trained model |
+| Streamlit | Web application interface |
+| Hugging Face Spaces | Application deployment |
 
-## 📁 Project Structure
+## Project Structure
 
-| File                                            | Description                      |
-| ----------------------------------------------- | -------------------------------- |
-| `app.py`                                      | Streamlit app script             |
-| `car_price_model.pkl`                         | Trained model pipeline           |
-| `requirements.txt`                            | Dependencies for running the app |
-| `style.css`                                   | Optional: Custom UI styling      |
-| `space.yaml`                                  | Hugging Face Space config        |
-| `Car_price_modelling_and_prediction.ipynb`    | Linear Regression model notebook |
-| `Car_price_modelling_and_prediction_RF.ipynb` | Random Forest + EDA notebook     |
+| File | Description |
+| --- | --- |
+| `app.py` | Streamlit application |
+| `car_price_model.pkl` | Trained model pipeline |
+| `requirements.txt` | Project dependencies |
+| `style.css` | Custom interface styling |
+| `space.yaml` | Hugging Face Space configuration |
+| `Car_price_modelling_and_prediction.ipynb` | Linear Regression model notebook |
+| `Car_price_modelling_and_prediction_RF.ipynb` | Random Forest and exploratory data analysis notebook |
 
----
+## Model Development and Results
 
-### 🔍 Additional Model Insights (Linear Regression)
+### Linear Regression
 
-- **Features engineered:** One-hot encoding for categorical variables, standardization for `year` and `odometer`.
-- **Training performance (Linear Regression):**
-  - **R² Score:** ~0.73
-  - **RMSE:** ~6130
-- **EDA findings:**
-  - Outliers removed using IQR method.
-  - Features like `drive`, `fuel`, `condition`, and `cylinders` have major influence on price.
-- **Bonus:** Neural Network and Random Forest were also tested.
+Categorical features were processed using one-hot encoding, while numerical features such as `year` and `odometer` were standardised.
 
----
+During exploratory data analysis, outliers were removed using the Interquartile Range (IQR) method.
 
-### 🌲 Random Forest Regressor Model
+Features such as `drive`, `fuel`, `condition` and `cylinders` were found to have a significant influence on vehicle prices.
 
-- **Training performance (Random Forest):**
-  - **R² Score:** ~0.88
-  - **RMSE:** ~4234
-- **Visuals included:** Actual vs Predicted Price, Residual distribution.
-- **Inference:** RF gave significantly better results than LR, capturing non-linear relationships.
+Neural Network and Random Forest models were also tested during the project.
 
----
+### Random Forest Regressor
 
-## 🔧 Run Locally in 3 Easy Steps
+Random Forest was explored as an alternative to Linear Regression to better capture non-linear relationships between vehicle features and prices.
+
+The notebook includes visualisations of actual versus predicted prices and residual distributions.
+
+### Model Comparison
+
+| Model | R² Score | RMSE |
+| --- | --- | --- |
+| Linear Regression | 0.73 | 6130 |
+| Random Forest | 0.88 | 4234 |
+
+Random Forest performed better than Linear Regression, achieving a higher R² score and a lower prediction error.
+
+## Running the Application Locally
+
+Clone the repository:
 
 ```bash
 git clone https://github.com/sidrajamshaid/car-price-predictor
 cd car-price-predictor
+```
+
+Install the required dependencies:
+
+```bash
 pip install -r requirements.txt
+```
+
+Start the Streamlit application:
+
+```bash
 streamlit run app.py
 ```
 
+## Dataset
 
-### **📉 Dataset Note**
+The dataset, `vehicles.csv`, is not included in this repository because it exceeds GitHub's 100 MB file size limit.
 
-> ⚠️ **Note:** The dataset file **vehicles.csv** is **not included** in this repository because it exceeds GitHub’s file size limit (100 MB).
+To explore the original data or retrain the model:
 
-> To retrain the model or explore the data:
-
-* **🔗 Download it from **[**Kaggle - Craigslist Car Listings**](https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data)
-* 📂 Save the file as **vehicles.csv** in the project’s **root directory**
-* 🛠️ Then you can rerun the notebook or retrain the model
+1. Download the dataset from [Kaggle - Craigslist Car Listings](https://www.kaggle.com/datasets/austinreese/craigslist-carstrucks-data).
+2. Save the file as `vehicles.csv` in the project's root directory.
+3. Run the corresponding Jupyter notebook to explore the data or retrain the model.
